@@ -1,0 +1,19 @@
+[package]
+name = "tidy"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+description = "A small native disk cleaner for macOS, Windows and Linux"
+license = "MIT"
+
+[dependencies]
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+trash = "5"
+
+# Used only so `--screenshot` can open without stealing focus.
+[target.'cfg(target_os = "macos")'.dependencies]
+winit = "0.30"
+
+[profile.dev]
+opt-level = 1
